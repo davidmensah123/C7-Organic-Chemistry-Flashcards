@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GCSE Organic Chemistry Flashcards</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+
+        .perspective {
+            perspective: 1000px;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+
+        .card-inner.is-flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .card-front {
+            background-color: white;
+            color: #1e293b;
+            border: 2px solid #e2e8f0;
+        }
+
+        .card-back {
+            background-color: #eff6ff;
+            color: #1e40af;
+            transform: rotateY(180deg);
+            border: 2px solid #bfdbfe;
+        }
+
+        .progress-bar {
+            transition: width 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center p-4 md:p-8">
+
+    <!-- Header Section -->
+    <header class="w-full max-w-2xl mb-8 text-center">
+        <h1 class="text-3xl font-bold text-slate-800 mb-2">GCSE Organic Chemistry</h1>
+        <p class="text-slate-600">Unit 7: Keywords & Phrases Flashcards</p>
+    </header>
+
+    <!-- Main Content -->
+    <main class="w-full max-w-2xl">
+        
+        <!-- Progress Indicator -->
+        <div class="mb-6">
+            <div class="flex justify-between mb-2 text-sm font-medium text-slate-600">
+                <span id="card-index-label">Card 1 of 20</span>
+                <span id="progress-percent">5%</span>
+            </div>
+            <div class="w-full bg-slate-200 rounded-full h-2.5">
+                <div id="progress-bar" class="bg-blue-600 h-2.5 rounded-full progress-bar" style="width: 5%"></div>
+            </div>
+        </div>
+
+        <!-- Flashcard -->
+        <div class="perspective h-80 w-full mb-8">
+            <div id="card-inner" class="card-inner">
+                <div class="card-front text-center">
+                    <h2 id="card-term" class="text-3xl font-bold">Crude Oil</h2>
+                </div>
+                <div class="card-back text-center overflow-auto">
+                    <p id="card-definition" class="text-xl leading-relaxed">A finite resource found in rocks. It is the remains of an ancient biomass consisting mainly of plankton that was buried in mud.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="flex flex-col gap-4">
+            <div class="flex justify-between items-center gap-4">
+                <button id="prev-btn" class="flex-1 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold py-3 px-6 rounded-xl transition-colors">
+                    Previous
+                </button>
+                <button id="flip-btn" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-xl shadow-lg transition-transform active:scale-95">
+                    Flip Card
+                </button>
+                <button id="next-btn" class="flex-1 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold py-3 px-6 rounded-xl transition-colors">
+                    Next
+                </button>
+            </div>
+            
+            <button id="shuffle-btn" class="text-sm text-slate-500 hover:text-blue-600 font-medium transition-colors">
+                Shuffle Deck
+            </button>
+        </div>
+
+        <!-- Tips Section -->
+        <div class="mt-12 p-6 bg-white rounded-2xl border border-slate-200 shadow-sm">
+            <h3 class="text-lg font-semibold text-slate-800 mb-2 flex items-center">
+                <svg class="w-5 h-5 mr-2 text-yellow-500" fill="currentColor" viewBox="0 0 20 20"><path d="M11 3a1 1 0 10-2 0v1a1 1 0 102 0V3zM15.657 5.757a1 1 0 00-1.414-1.414l-.707.707a1 1 0 001.414 1.414l.707-.707zM18 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM5.05 6.464A1 1 0 106.464 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zM5 10a1 1 0 01-1 1H3a1 1 0 110-2h1a1 1 0 011 1zM8 16v-1h4v1a2 2 0 11-4 0zM12 14c.015-.34.208-.646.477-.859a4 4 0 10-4.954 0c.27.213.462.519.477.859h4z"></path></svg>
+                Study Tip
+            </h3>
+            <p id="study-tip" class="text-slate-600 text-sm italic">
+                Focus on the functional groups! For AQA/Edexcel/OCR GCSE Chemistry, you must be able to recognize C=C (alkenes), -OH (alcohols), and -COOH (carboxylic acids).
+            </p>
+        </div>
+    </main>
+
+    <script>
+        const flashcards = [
+            { term: "Hydrocarbon", definition: "A compound that contains only hydrogen and carbon atoms." },
+            { term: "Homologous Series", definition: "A series of compounds with the same functional group and similar chemical properties." },
+            { term: "Alkanes", definition: "Saturated hydrocarbons with the general formula C<sub>n</sub>H<sub>2n+2</sub>." },
+            { term: "Alkenes", definition: "Unsaturated hydrocarbons containing at least one C=C double bond, with general formula C<sub>n</sub>H<sub>2n</sub>." },
+            { term: "Saturated", definition: "A molecule containing only single bonds between carbon atoms." },
+            { term: "Unsaturated", definition: "A molecule containing one or more double (or triple) bonds between carbon atoms." },
+            { term: "Fractional Distillation", definition: "A process used to separate crude oil into fractions based on their different boiling points." },
+            { term: "Cracking", definition: "The process of breaking down long-chain hydrocarbons into smaller, more useful molecules (shorter alkanes and alkenes)." },
+            { term: "Functional Group", definition: "The part of a molecule that determines how it reacts (e.g., -OH for alcohols)." },
+            { term: "Combustion", definition: "A reaction with oxygen that releases energy. Complete combustion produces CO<sub>2</sub> and H<sub>2</sub>O." },
+            { term: "Addition Reaction", definition: "A reaction where atoms are added across a double bond, turning it into a single bond." },
+            { term: "Polymerisation", definition: "The process of joining many small molecules (monomers) together to form a very large molecule (polymer)." },
+            { term: "Addition Polymer", definition: "A polymer formed by the joining of monomers with double bonds (like alkenes) where no other product is made." },
+            { term: "Condensation Polymer", definition: "A polymer formed from monomers with two functional groups, losing a small molecule (like water) in the process." },
+            { term: "Alcohols", definition: "Organic compounds containing the functional group -OH (hydroxyl)." },
+            { term: "Carboxylic Acids", definition: "Organic compounds containing the functional group -COOH (carboxyl)." },
+            { term: "Esters", definition: "Formed from an alcohol and a carboxylic acid; they often have fruity smells and the functional group -COO-." },
+            { term: "Amino Acids", definition: "Molecules containing an amine group (-NH<sub>2</sub>) and a carboxyl group (-COOH); the building blocks of proteins." },
+            { term: "DNA", definition: "Deoxyribonucleic acid; a large molecule essential for life, made of two polymer chains of nucleotides in a double helix." },
+            { term: "Fermentation", definition: "The process where sugar is converted into ethanol and carbon dioxide using yeast (anaerobic conditions)." }
+        ];
+
+        let currentIndex = 0;
+        let isFlipped = false;
+        let deck = [...flashcards];
+
+        const cardInner = document.getElementById('card-inner');
+        const cardTerm = document.getElementById('card-term');
+        const cardDefinition = document.getElementById('card-definition');
+        const cardIndexLabel = document.getElementById('card-index-label');
+        const progressBar = document.getElementById('progress-bar');
+        const progressPercent = document.getElementById('progress-percent');
+        
+        const flipBtn = document.getElementById('flip-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const prevBtn = document.getElementById('prev-btn');
+        const shuffleBtn = document.getElementById('shuffle-btn');
+
+        function updateCard() {
+            // Reset flip state before updating content
+            isFlipped = false;
+            cardInner.classList.remove('is-flipped');
+            
+            setTimeout(() => {
+                const currentCard = deck[currentIndex];
+                cardTerm.innerHTML = currentCard.term;
+                cardDefinition.innerHTML = currentCard.definition;
+                
+                // Update Progress
+                const total = deck.length;
+                const currentNum = currentIndex + 1;
+                const percent = Math.round((currentNum / total) * 100);
+                
+                cardIndexLabel.textContent = `Card ${currentNum} of ${total}`;
+                progressBar.style.width = `${percent}%`;
+                progressPercent.textContent = `${percent}%`;
+            }, 300);
+        }
+
+        function toggleFlip() {
+            isFlipped = !isFlipped;
+            cardInner.classList.toggle('is-flipped');
+        }
+
+        function nextCard() {
+            currentIndex = (currentIndex + 1) % deck.length;
+            updateCard();
+        }
+
+        function prevCard() {
+            currentIndex = (currentIndex - 1 + deck.length) % deck.length;
+            updateCard();
+        }
+
+        function shuffleDeck() {
+            for (let i = deck.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [deck[i], deck[j]] = [deck[j], deck[i]];
+            }
+            currentIndex = 0;
+            updateCard();
+        }
+
+        // Event Listeners
+        flipBtn.addEventListener('click', toggleFlip);
+        cardInner.addEventListener('click', toggleFlip);
+        nextBtn.addEventListener('click', nextCard);
+        prevBtn.addEventListener('click', prevCard);
+        shuffleBtn.addEventListener('click', shuffleDeck);
+
+        // Keyboard Navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space') {
+                e.preventDefault();
+                toggleFlip();
+            } else if (e.code === 'ArrowRight') {
+                nextCard();
+            } else if (e.code === 'ArrowLeft') {
+                prevCard();
+            }
+        });
+
+        // Initialize
+        updateCard();
+    </script>
+</body>
+</html>
